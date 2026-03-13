@@ -33,7 +33,7 @@ const FAQ_DATA = [
     }
 ];
 
-const FAQ = () => {
+const FAQ = ({ allowMultipleOpen = false }) => {
     const [openItems, setOpenItems] = useState([]);
 
     const toggleItem = (id) => {
@@ -41,7 +41,11 @@ const FAQ = () => {
             if (prev.includes(id)) {
                 return prev.filter(item => item !== id);
             } else {
-                return [...prev, id];
+                if (allowMultipleOpen) {
+                    return [...prev, id];
+                } else {
+                    return [id];
+                }
             }
         });
     };
